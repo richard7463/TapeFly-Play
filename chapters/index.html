@@ -186,7 +186,7 @@
 <div class="tb-brand">
 <button id="btn-back-entry" class="tb-home" type="button" title="返回标题画面" aria-label="返回标题画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H4m7-7-7 7 7 7"/></svg></button>
 <div>
-<div class="tb-title" id="tb-screen-name">荒野搜打撤 · 死神之眼</div>
+<div class="tb-title" id="tb-screen-name">荒野搜打撤 · 实时交火</div>
 <div class="tb-meta">
 <button id="btn-player-name" class="tb-name-btn" type="button" title="修改角色名" aria-haspopup="dialog"></button><span id="tb-player-name">落日枪手</span>
 <span id="tb-day-meta">第 1 天 · 免费学徒</span>
@@ -239,12 +239,11 @@
 </div>
 </div>
 <div class="exp-stage-box">
-<canvas id="duel-canvas" class="duel-canvas" width="880" height="400" hidden></canvas>
 <div id="exp-overlay" class="exp-overlay">
 <div class="exp-card">
 <button type="button" id="chapter-prep" aria-haspopup="dialog">章节副本</button><span id="exp-ev-kicker" class="exp-kicker">烽火落日 · 西部搜打撤</span>
 <h2 id="exp-ev-title" tabindex="-1">整备行装，进入黄昏高价值区！</h2>
-<p id="exp-ev-desc" aria-live="polite">免费试玩从低风险河床路线出发。看见“DRAW”后再拔枪，进入死神之眼点亮敌人头部金圈完成标记，再按空格开火；搜到藏品后可锁进安全箱，再选择撤离。</p>
+<p id="exp-ev-desc" aria-live="polite">移动瞄准，借掩体换弹。带回目标后可以继续深入或安全撤离。</p>
 <div id="prep-party"></div><div id="modes" class="modes"><button data-mode="standard">标准</button><button data-mode="hard">精英</button><button id="creek-open" type="button" title="赤沙渡 · 自由交火，不扣体力">赤沙渡</button><button id="change-route">更换线路 ↗</button></div>
 <div class="prep-kit"><header class="kit-title">行前补给 <small id="prep-quote" aria-live="polite">可选 · 仅本趟有效</small></header><div id="exp-loadout-bar" class="delta-loadout-bar"></div>
 <div id="exp-search-grid" class="delta-search-grid" hidden></div>
@@ -253,7 +252,7 @@
 <div id="skills" aria-live="polite"></div><div id="exp-main-actions" class="exp-main-actions">
 <button id="btn-exp-start" class="ew-action-btn primary" type="button">🔫 开始第一趟远征</button>
 <button class="ew-action-btn" id="practice" title="不扣体能、不保留奖励">自由练习 · 不消耗</button>
-<button class="ew-action-btn primary" id="regroup" hidden>重新装填 · 继续交火</button>
+<button class="ew-action-btn primary" id="regroup" hidden>继续交火</button>
 <button id="detour" type="button" class="ew-action-btn" hidden>绕道驿站 · 恢复 18 生命</button><button id="btn-exp-advance" class="ew-action-btn primary" type="button" hidden>🥾 深入下一区（大红掉率↑）→</button>
 <button id="btn-exp-extract" class="ew-action-btn gold" type="button" hidden>🏇 呼叫马车 · 安全撤离</button>
 <button id="crossing-open" type="button" class="ew-action-btn" hidden>其他归途</button>
@@ -261,22 +260,6 @@
 </div>
 </div>
 </div>
-<div id="duel-controls" class="duel-controls" hidden>
-<button id="btn-duel-fire" class="ew-action-btn primary sm" type="button">拔枪 / 开火　Space</button><button class="wood-btn" id="guard">掩护 Q</button>
-<button id="leave-lesson" class="wood-btn" hidden>退出教学</button>
-<span class="duel-tip" aria-live="polite">点击金圈标记，空格开火。瞄准时按 Q 抵挡 65% 反击，每趟一次。</span>
-</div>
-</div>
-<div class="touch-aim" hidden id="touch-aim">
-<div id="lesson-targets" hidden>
-<b>驿站遇袭</b><p>劫匪抢走了邮袋。先等信号。</p>
-<div><button data-aim="0" disabled>左侧目标</button><button data-aim="1" disabled>右侧目标</button></div>
-</div>
-<section id="gun-belt" aria-label="决斗现场">
-<header><strong id="volley-label"></strong><span id="chamber-rounds"></span></header>
-<div id="duel-rivals"></div>
-<p id="volley-advice"></p>
-</section>
 </div>
 </div>
 <aside class="exp-sidebar">
@@ -423,7 +406,7 @@
 <div class="parch-panel bounty-hub-panel">
 <div class="panel-head"><span>📜 镇长通缉令（领铜币赏金）</span><small id="bounty-val">0/2</small></div>
 <strong id="bounty-title" class="bounty-title">通缉：独眼沙蝎匪</strong>
-<p id="bounty-desc" class="dice-sub">在荒野中赢得 2 场「死神之眼」拔枪决斗</p>
+<p id="bounty-desc" class="dice-sub">在荒野中赢得 2 场实时交火</p>
 <div class="bounty-bar"><i id="bounty-bar"></i></div>
 <button id="btn-claim-bounty" class="wood-btn gold-btn sm" type="button" disabled>领取铜币赏金</button>
 </div>
@@ -530,7 +513,7 @@
 <div class="stat-row"><span>左轮基础火力</span><b id="stat-atk">22</b></div>
 <div class="stat-row"><span>交火收益倍率</span><b id="stat-gold-mult">0.25×</b></div>
 <div class="stat-row"><span>常规搜获估值倍率</span><b id="stat-appraisal">0.30×</b></div>
-<div class="stat-row"><span>死神之眼弹容</span><b id="stat-ammo">5 发</b></div>
+<div class="stat-row"><span>左轮弹容</span><b id="stat-ammo">5 发</b></div>
 <div class="stat-row"><span>每日远征上限</span><b id="stat-raid-cap">2 趟</b></div>
 <div class="stat-row"><span>远征体能</span><b id="stat-stamina">50/50</b></div>
 <div class="stat-row"><span>模拟兑换费率</span><b id="stat-tax">20%</b></div>
@@ -568,7 +551,7 @@
 <button id="btn-map-launch" class="ew-action-btn primary map-launch" type="button">前往整备 →</button>
 </div>
 <div class="map-info-card"><div class="map-info-head"><span>测试服须知</span><small>本地演示</small></div><p>远征榜记录本机战绩。联合通缉的贡献榜由本机服务共享。模拟余额不能提现。</p></div>
-<div class="map-leader-card"><div class="map-info-head"><span>荒野记录榜</span><small>本机存档</small></div><div class="leaderboard-tabs"><button id="lb-tab-loot" class="lb-tab active" type="button">带出估值</button><button id="lb-tab-headshot" class="lb-tab" type="button">爆头记录</button></div><ul id="frontier-leaderboard" class="lb-list"></ul></div>
+<div class="map-leader-card"><div class="map-info-head"><span>荒野记录榜</span><small>本机存档</small></div><div class="leaderboard-tabs"><button id="lb-tab-loot" class="lb-tab active" type="button">带出估值</button><button id="lb-tab-headshot" class="lb-tab" type="button">击倒记录</button></div><ul id="frontier-leaderboard" class="lb-list"></ul></div>
 </aside>
 </div>
 </section>
@@ -622,7 +605,7 @@
 <div class="wanted-intel">
 <small id="wanted-place">干河床浅滩　/　西岸</small>
 <h2 id="wanted-name">沙蝎</h2>
-<p id="wanted-hint">看到「拔枪」立刻出手，抢在挡板合上前瞄准。慢了一步，先标记红桶，再标记匪首。</p>
+<p id="wanted-hint">突破前哨后，瞄准首领打断军令。</p>
 <div class="wanted-loot"><span>首领遗物</span><strong id="wanted-relic">沙蝎的黄铜带扣</strong></div>
 <label id="vault-forge" hidden><input type="checkbox" id="vault-rounds"><span><b id="vault-choice"></b><small id="vault-balance"></small></span></label>
 <div id="wanted-risk"></div>
@@ -906,5 +889,5 @@
 </dialog>
 <dialog id="creek-dialog" aria-label="赤沙渡"></dialog>
 <script id="creek-bundle" type="application/json"></script>
-<script src="7ba4886b2b0112af.js"></script></body>
+<script src="1707ea6d77c5647f.js"></script></body>
 </html>
